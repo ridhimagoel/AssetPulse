@@ -2,7 +2,7 @@
 const DEV_PORTS = ['5500', '5173', '3000', '8000'];
 const DEFAULT_API = (location.protocol === 'file:' || DEV_PORTS.includes(location.port))
   ? 'http://localhost:8080/api'
-  : '/api';
+  : (location.hostname.endsWith('onrender.com') ? 'https://assetpulse-7fwh.onrender.com/api' : '/api');
 const API = localStorage.getItem('ap_api') || DEFAULT_API;
 const TYPES = ['LAPTOP','DESKTOP','MONITOR','MOBILE','PERIPHERAL','SOFTWARE_LICENCE','OTHER'];
 const STATUSES = ['AVAILABLE','ALLOCATED','CHECKED_OUT','MAINTENANCE','RETIRED'];
